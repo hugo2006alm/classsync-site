@@ -5,13 +5,25 @@
   <meta name="description" content="Self-host the public ClassSync Cloudflare Worker + D1 relay and choose an account registration policy.">
   <title>Self-host relay — ClassSync</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/styles.css">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171b1a">
 </head>
 <body>
-<header class="site-header"><div class="site-shell nav"><a class="brand" href="../../"><span class="brand-mark">CS</span><span>ClassSync</span></a><nav class="nav-links"><a href="../../">Home</a><a href="../">Docs</a><a class="keep-mobile" href="../setup/">Setup</a><a class="keep-mobile" href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">GitHub ↗</a></nav></div></header>
-<main class="site-shell docs-layout">
-  <aside class="docs-nav" aria-label="Documentation"><a href="../">Overview</a><a href="../setup/">First-run setup</a><a aria-current="page" href="./">Self-host relay</a><a href="https://github.com/hugo2006alm/classsync/tree/main/apps/relay" target="_blank" rel="noreferrer">Relay source ↗</a></aside>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-shell nav">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">CS</span>ClassSync</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../docs/">Docs</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="nav-install" href="../../docs/setup/#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="site-shell docs-layout">
+  <nav class="docs-nav" aria-label="Documentation"><a href="../">Overview</a><a href="../setup/">First-run setup</a><a aria-current="page" href="./">Self-host relay</a><a href="https://github.com/hugo2006alm/classsync/tree/main/apps/relay" target="_blank" rel="noreferrer">Relay source ↗</a></nav>
   <article class="docs-content">
     <div class="eyebrow">Cloudflare Worker + D1</div>
     <h1>Run your own ClassSync relay.</h1>
@@ -19,15 +31,15 @@
     <div class="callout"><strong>The source is public.</strong> The Flutter client, Worker, migrations and technical documentation live in the public <a href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">ClassSync repository ↗</a>.</div>
 
     <h2>1. Clone, install and authenticate</h2>
-    <pre><code>git clone https://github.com/hugo2006alm/classsync.git
+    <pre tabindex="0"><code>git clone https://github.com/hugo2006alm/classsync.git
 cd classsync/apps/relay
 pnpm install
 pnpm exec wrangler login</code></pre>
 
     <h2>2. Create the D1 database</h2>
-    <pre><code>pnpm exec wrangler d1 create classsync-relay</code></pre>
+    <pre tabindex="0"><code>pnpm exec wrangler d1 create classsync-relay</code></pre>
     <p>Paste the returned <code>database_id</code> into <code>wrangler.jsonc</code>, then apply all repository migrations:</p>
-    <pre><code>pnpm run db:migrate:remote</code></pre>
+    <pre tabindex="0"><code>pnpm run db:migrate:remote</code></pre>
 
     <h2>3. Choose the account registration mode</h2>
     <p>The relay supports three account-creation policies through <code>ACCOUNT_REGISTRATION_MODE</code>:</p>
@@ -41,7 +53,7 @@ pnpm exec wrangler login</code></pre>
 
     <h2>4. Set relay secrets</h2>
     <p>Wrangler stores these values outside the repository:</p>
-    <pre><code>pnpm exec wrangler secret put FIREFLIES_WEBHOOK_SECRET
+    <pre tabindex="0"><code>pnpm exec wrangler secret put FIREFLIES_WEBHOOK_SECRET
 pnpm exec wrangler secret put DEVICE_API_TOKEN
 pnpm exec wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON</code></pre>
     <ul>
@@ -50,12 +62,12 @@ pnpm exec wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON</code></pre>
       <li><code>FIREBASE_SERVICE_ACCOUNT_JSON</code>: Firebase service-account JSON used for the Android FCM fast path.</li>
     </ul>
     <p>For a dedicated token-registration secret instead of the legacy fallback, also set:</p>
-    <pre><code>pnpm exec wrangler secret put ACCOUNT_REGISTRATION_TOKEN</code></pre>
+    <pre tabindex="0"><code>pnpm exec wrangler secret put ACCOUNT_REGISTRATION_TOKEN</code></pre>
     <p>For invite mode, protect operator invite creation with a separate admin secret:</p>
-    <pre><code>pnpm exec wrangler secret put RELAY_ADMIN_TOKEN</code></pre>
+    <pre tabindex="0"><code>pnpm exec wrangler secret put RELAY_ADMIN_TOKEN</code></pre>
 
     <h2>5. Deploy</h2>
-    <pre><code>pnpm run deploy</code></pre>
+    <pre tabindex="0"><code>pnpm run deploy</code></pre>
     <p>Copy the resulting HTTPS Worker URL. On ClassSync's Relay screen, expand the custom-relay option and enter that URL. The app reads the relay's registration policy and prompts for an invite or token only when required.</p>
 
     <h2>6. Create the ClassSync account and Fireflies webhook</h2>
