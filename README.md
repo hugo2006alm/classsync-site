@@ -60,19 +60,19 @@ GitHub Pages is configured to serve the site at `classsync.hugoalmeida.tech` thr
 
 The site keeps its internal links relative, so changing the custom domain later does not require rewriting navigation or documentation links.
 
-## GitHub Pages without Actions
+## GitHub Pages source
 
-When Actions minutes are unavailable, use branch deployment. In the repository, open **Settings → Pages** and set:
+For direct static publishing from the repository, open **Settings → Pages** and select:
 
 - **Source:** `Deploy from a branch`
 - **Branch:** `main`
 - **Folder:** `/ (root)`
 
-Then save. The repository contains `.nojekyll`, so the HTML/CSS/JS files can be served directly without a Jekyll build or custom Actions execution.
+Then save. The repository contains `.nojekyll`, so Pages serves static files without a Jekyll build. GitHub may still show an automatic `pages build and deployment` run for branch publishing.
 
-## GitHub Pages with Actions
+## Custom GitHub Actions workflow
 
-The repository also keeps `.github/workflows/pages.yml`. When you want to use the workflow again, switch **Settings → Pages → Source** back to **GitHub Actions**. The workflow deploys the repository root on pushes to `main` and can also be dispatched manually.
+The repository also keeps `.github/workflows/pages.yml`. It runs on pushes to `main` and supports manual dispatch; it can publish to the `github-pages` environment. Do not dispatch it just to test a pull request. The `Site checks` workflow validates local links and JavaScript without deploying.
 
 ## Screenshots
 
