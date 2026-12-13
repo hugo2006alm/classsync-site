@@ -4,135 +4,107 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ClassSync is a local-first Flutter university manager and lecture pipeline for Windows and Android, with an iOS SideStore preview, public source code, Fireflies, Gemini, Notion, ISEP Portal and Moodle integrations.">
-  <title>ClassSync — From lecture to study notes, quietly.</title>
+  <title>ClassSync — Lecture transcripts into Notion notes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/styles.css">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171b1a">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-shell nav">
-      <a class="brand" href="./"><span class="brand-mark">CS</span><span>ClassSync</span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#how">How it works</a>
-        <a href="#contact">Contact</a>
-        <a class="keep-mobile" href="./docs/">Docs</a>
-        <a class="keep-mobile" href="./changelog/">Changelog</a>
-        <a class="keep-mobile" href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">CS</span>ClassSync</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./docs/">Docs</a>
+        <a href="./changelog/">Changelog</a>
+        <a class="nav-install" href="./docs/setup/#install">Install</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="site-shell hero">
-      <div>
-        <div class="eyebrow">Local-first university manager</div>
-        <h1>From lecture to study notes, quietly.</h1>
-        <p class="lede">ClassSync picks up completed Fireflies transcripts, identifies the right subject automatically or lets you choose it, writes structured notes, and publishes them to your Notion study workspace — with almost no interaction.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="./docs/setup/">Set up ClassSync</a>
-          <a class="button secondary" href="https://github.com/hugo2006alm/classsync/releases/latest" target="_blank" rel="noreferrer">Download latest ↗</a>
-          <a class="button secondary" href="./docs/">Read the docs</a>
-          <a class="button secondary" href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">View source ↗</a>
+  <main id="main" tabindex="-1">
+    <section class="site-shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">From lectures to Notion notes</h1>
+        <p class="lede">ClassSync takes a finished Fireflies transcript, uses Gemini to write a study summary, and files it under the right subject in your Notion workspace.</p>
+        <div class="actions">
+          <a class="button primary" href="./docs/setup/#install">Install ClassSync</a>
+          <a class="text-link" href="#how">See how it works</a>
         </div>
+        <p class="platform-note">Windows and Android <span aria-hidden="true">·</span> <a href="./docs/setup/#ios-preview">iOS SideStore preview</a></p>
       </div>
 
-      <aside class="app-card" aria-label="ClassSync pipeline preview">
-        <span class="status">● Ready to sync</span>
-        <div class="pipeline">
-          <div class="pipeline-step"><div><strong>Fireflies</strong><br><span>Lecture transcribed</span></div><div class="pipeline-arrow">→</div></div>
-          <div class="pipeline-step"><div><strong>ClassSync</strong><br><span>Classify · summarize · review</span></div><div class="pipeline-arrow">→</div></div>
-          <div class="pipeline-step"><div><strong>Notion</strong><br><span>Study notes in the right subject</span></div><div class="pipeline-arrow">✓</div></div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="how" class="site-shell section">
-      <div class="section-heading">
-        <div class="eyebrow">One quiet pipeline</div>
-        <h2>Your lecture finishes. ClassSync takes it from there.</h2>
-        <p>The client keeps the useful data and credentials on your device. The relay exists only to wake devices up, coordinate processing and carry encrypted account-sync data safely.</p>
-      </div>
-      <div class="grid-3">
-        <article class="feature-card"><div class="icon-chip">01</div><h3>Discover</h3><p>Fireflies finishes transcription. ClassSync discovers the meeting through the relay or recovery polling and fetches the transcript directly.</p></article>
-        <article class="feature-card"><div class="icon-chip">02</div><h3>Understand</h3><p>A lightweight Gemini model can match the lecture against your active subjects, or you can choose and correct the class manually. Locally retained transcripts open in a full-screen reader.</p></article>
-        <article class="feature-card"><div class="icon-chip">03</div><h3>Publish</h3><p>The note lands in your Notion summary database, linked to the right subject and protected against duplicate publishing.</p></article>
-      </div>
-    </section>
-
-    <div class="band">
-      <section class="site-shell section">
-        <div>
-          <div class="eyebrow">Privacy by architecture</div>
-          <h2>The relay never needs your lecture.</h2>
-          <p class="lede">Transcripts, summaries and Notion content stay between your device and the services you chose. The Cloudflare relay stores identifiers, timestamps and encrypted account sync data — not lecture text.</p>
-        </div>
-        <div class="app-card">
-          <h3>What stays where</h3>
-          <div class="tag-row">
-            <span class="tag">Credentials → OS secure storage</span>
-            <span class="tag">Queue → local SQLite</span>
-            <span class="tag">Transcripts → device</span>
-            <span class="tag">Summaries → Notion</span>
-            <span class="tag">Wake-up metadata → relay</span>
+      <figure class="lecture-example">
+        <figcaption>Illustrative example</figcaption>
+        <div class="example-body">
+          <div class="example-transcript">
+            <p class="example-label">Fireflies transcript</p>
+            <blockquote>“With a composite index on course and date, filter by course first. A date-only query may need a different index.”</blockquote>
+          </div>
+          <div class="example-note">
+            <p class="example-label">Notion study note</p>
+            <p class="note-title">Composite indexes</p>
+            <p class="note-subject">Subject <strong>Database Systems</strong></p>
+            <ul>
+              <li><code>(course, date)</code> supports filtering by course and narrowing by date.</li>
+              <li>For date-only queries, check whether a separate index is useful.</li>
+            </ul>
           </div>
         </div>
+      </figure>
+    </section>
+
+    <section id="how" class="site-shell section editorial-split">
+      <div>
+        <h2>From recording to revision</h2>
+        <p class="section-intro">Each note is linked to an active subject so you can find it alongside earlier lectures.</p>
+      </div>
+      <ol class="workflow">
+        <li><div><h3>Fetch the finished transcript</h3><p>ClassSync picks up completed meetings and retrieves the transcript directly from Fireflies.</p></div></li>
+        <li><div><h3>Match the subject and write the summary</h3><p>Let Gemini suggest the subject or choose it yourself. You can correct the match later.</p></div></li>
+        <li><div><h3>File the note in Notion</h3><p>ClassSync links the summary to its subject and updates the same Notion page if you change the match.</p></div></li>
+      </ol>
+    </section>
+
+    <div class="install-band">
+      <section class="site-shell section editorial-split" aria-labelledby="install-title">
+        <div>
+          <h2 id="install-title">Install on your device</h2>
+          <p class="section-intro">Download a build, then follow the guide to connect Fireflies, Gemini and Notion.</p>
+          <a class="button primary" href="./docs/setup/#install">Choose your download</a>
+        </div>
+        <dl class="platform-summary">
+          <div><dt>Windows</dt><dd>Installer with background processing.</dd></div>
+          <div><dt>Android</dt><dd>APK with background processing.</dd></div>
+          <div><dt>iOS SideStore preview</dt><dd>IPA with foreground sync. SideStore re-signs the app and requires regular refreshes on a free Apple account. <a href="./docs/setup/#ios-preview">Read the preview requirements</a>.</dd></div>
+        </dl>
       </section>
     </div>
 
-    <section class="site-shell section">
-      <div class="section-heading">
-        <div class="eyebrow">More than lecture summaries</div>
-        <h2>A study desk that keeps working offline.</h2>
-      </div>
-      <div class="grid-3">
-        <article class="feature-card"><h3>Windows, Android and iOS preview</h3><p>Windows and Android support background work. The iOS SideStore preview supports foreground sync, local notifications and a timetable widget on iOS 17 or later.</p></article>
-        <article class="feature-card"><h3>Academic context</h3><p>Optional ISEP Portal and Moodle integrations bring timetable, exams, grades, absences, school calendar, assignments and announcements into the same local-first experience.</p></article>
-        <article class="feature-card"><h3>Recovery built in</h3><p>A recovery code can restore your encrypted ClassSync setup to another device without handing over your service passwords.</p></article>
-      </div>
-    </section>
-
-    <section class="site-shell section">
-      <div class="app-card">
-        <div class="eyebrow">Public project</div>
-        <h2>Read the code, install a release, or run your own relay.</h2>
-        <p class="lede">ClassSync is now public on GitHub. The repository contains the Flutter client, Cloudflare relay, technical documentation and release tooling.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">Source on GitHub ↗</a>
-          <a class="button secondary" href="https://github.com/hugo2006alm/classsync/releases/latest" target="_blank" rel="noreferrer">Latest release ↗</a>
-          <a class="button secondary" href="./changelog/">What's new</a>
-          <a class="button secondary" href="./docs/self-host/">Self-host the relay</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="site-shell section">
-      <div class="app-card">
-        <div class="eyebrow">Ready to connect the pieces?</div>
-        <h2>Three service credentials. One guided setup.</h2>
-        <p class="lede">For the hosted relay, the setup guide walks through Fireflies, Gemini and Notion. The relay discovers its registration mode automatically, so the public hosted service needs no separate ClassSync setup token.</p>
-        <div class="hero-actions"><a class="button primary" href="./docs/setup/">Open setup guide</a><a class="button secondary" href="./docs/self-host/">Self-host the relay</a></div>
-      </div>
-    </section>
-
-    <section id="contact" class="site-shell section">
-      <div class="section-heading">
-        <div class="eyebrow">Contact</div>
-        <h2>Questions, feedback or something broken?</h2>
-        <p>ClassSync is created and maintained by <strong>Hugo Almeida</strong>. For setup questions, bug reports or project-related contact, email me directly or use the public repository.</p>
-      </div>
-      <div class="app-card">
-        <div class="tag-row">
-          <a class="tag" href="mailto:hello@hugoalmeida.tech">hello@hugoalmeida.tech</a>
-          <a class="tag" href="https://hugoalmeida.tech" target="_blank" rel="noreferrer">hugoalmeida.tech ↗</a>
-          <a class="tag" href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">ClassSync on GitHub ↗</a>
-        </div>
+    <section class="site-shell section editorial-split">
+      <h2>Where your lecture goes</h2>
+      <div class="reading-copy">
+        <p>ClassSync sends the transcript from Fireflies to Gemini for summarization and writes the result to your Notion workspace. The relay handles webhook metadata and encrypted account sync. Lecture text and summaries bypass the relay.</p>
+        <p>ISEP Portal and Moodle are optional. If you already have an account, you can use your recovery code on another device.</p>
+        <div class="actions"><a class="text-link" href="./docs/">Read the documentation</a><a class="text-link" href="./docs/self-host/">Self-host the relay</a></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="site-shell footer-inner"><span>ClassSync · <span data-year></span> · Hugo Almeida</span><span><a href="./changelog/">Changelog</a> · <a href="https://github.com/hugo2006alm/classsync/releases/latest" target="_blank" rel="noreferrer">Latest release</a> · <a href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">Source</a> · <a href="mailto:hello@hugoalmeida.tech">hello@hugoalmeida.tech</a> · <a href="https://hugoalmeida.tech" target="_blank" rel="noreferrer">hugoalmeida.tech</a></span></div></footer>
+  <footer id="contact" class="footer">
+    <div class="site-shell footer-inner">
+      <span>© <span data-year></span> Hugo Almeida</span>
+      <nav aria-label="Project links">
+        <a href="mailto:hello@hugoalmeida.tech">Contact</a>
+        <a href="https://hugoalmeida.tech">Maintainer</a>
+        <a href="https://github.com/hugo2006alm/classsync">Source on GitHub</a>
+        <a href="https://github.com/hugo2006alm/classsync/releases/latest">Latest release</a>
+      </nav>
+    </div>
+  </footer>
   <script src="./assets/site.js"></script>
 </body>
 </html>

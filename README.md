@@ -23,7 +23,7 @@ The website repository only contains the static site. The Flutter client, Cloudf
 - `docs/setup/index.html` — first-run setup and credential guide
 - `docs/self-host/index.html` — Cloudflare Worker + D1 relay setup
 - `changelog/index.html` — user-facing changes and release links
-- `assets/styles.css` — design system matching the Flutter app
+- `assets/styles.css` — shared website styles
 - `assets/screenshots/README.md` — exact screenshot capture list
 - `CNAME` — GitHub Pages custom domain (`classsync.hugoalmeida.tech`)
 - `.nojekyll` — publish the static files directly without a Jekyll build
@@ -32,15 +32,15 @@ The website repository only contains the static site. The Flutter client, Cloudf
 
 ## Design
 
-The site mirrors the Flutter theme:
+The website shares the Flutter app’s typefaces and draws from its palette.
 
 - Fraunces headings
 - Manrope body text
 - paper `#F6F1E7`
 - teal `#24534F`
-- coral `#C85E42`
-- large rounded cards and controls
-- matching dark mode through `prefers-color-scheme`
+- coral for preview and warning surfaces, with darker text in the light theme
+
+The website uses editorial layouts for the lecture example, download list and setup guide. Light and dark themes follow `prefers-color-scheme`.
 
 Fonts are loaded from Google Fonts; no font binaries are committed.
 
@@ -76,4 +76,4 @@ The repository also keeps `.github/workflows/pages.yml`. It runs on pushes to `m
 
 ## Screenshots
 
-The documentation uses safe placeholders until real screenshots are available. See `assets/screenshots/README.md` for the exact captures needed and redact every API key, recovery code, webhook secret, account identifier and personal detail before committing an image.
+The homepage shows an illustrative transcript and study note while a real product capture is unavailable. See `assets/screenshots/README.md` for the captures needed and the redaction requirements.
