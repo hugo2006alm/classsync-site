@@ -76,4 +76,4 @@ The repository also keeps `.github/workflows/pages.yml`. It runs on pushes to `m
 
 ## Screenshots
 
-The homepage shows an illustrative transcript and study note while a real product capture is unavailable. See `assets/screenshots/README.md` for the captures needed and the redaction requirements.
+The homepage shows a real Android capture of a demo lecture and its local summary. See `assets/screenshots/README.md` for the captures needed and the redaction requirements.

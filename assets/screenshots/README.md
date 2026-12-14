@@ -2,12 +2,9 @@
 
 ## Homepage
 
-The homepage needs a real ClassSync capture of a completed lecture in the released app. Use a demo transcript and subject so the assigned subject and published Notion link are readable. Capture at a width that preserves legibility on mobile and record the platform and release version for the caption.
+The homepage uses `classsync-lecture-android.png`, captured in an Android emulator with demo data from the lecture redesign in ClassSync commit `a227d52`. It shows a completed lecture and its local study summary.
 
-- `classsync-lecture-published.webp` — the ClassSync recording detail for a published lecture, showing the subject and the link to the resulting note.
-- `classsync-notion-note.webp` — the same lecture in the demo Notion workspace, showing the summary and its subject.
-
-The current homepage uses a worked text example. Once a capture is available, put the ClassSync image in the hero with a descriptive caption and a text alternative. Keep a short transcript and note excerpt in HTML for readers who zoom or use assistive technology.
+A future capture can show the same lecture in a demo Notion workspace alongside the ClassSync detail, with a working publication link and no personal data.
 
 ## Setup guide
 
