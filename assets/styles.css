@@ -138,49 +138,20 @@ p:last-child { margin-bottom: 0; }
 .platform-note { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
 .platform-note span { margin-inline: .25rem; }
 
-.lecture-example {
-  background: var(--sheet);
+.lecture-preview {
+  width: min(100%, 19rem);
+  margin-inline: auto;
+}
+.lecture-preview img {
+  width: 100%;
   border: 1px solid var(--line);
-  border-top: 4px solid var(--accent);
-  border-radius: .25rem;
+  border-radius: .5rem;
 }
-.lecture-example figcaption {
-  border-bottom: 1px solid var(--line);
-  padding: .7rem clamp(1rem, 3.3vw, 2.5rem);
-  font-size: .875rem;
-  font-weight: 800;
-}
-.example-body {
-  padding: clamp(1rem, 3.3vw, 2.5rem);
-}
-.example-label {
-  margin-bottom: .5rem;
-  color: var(--accent);
-  font-size: .875rem;
-  font-weight: 800;
-}
-.example-transcript blockquote {
-  border-inline-start: 2px solid var(--line);
-  padding-inline-start: 1rem;
+.lecture-preview figcaption {
+  margin-top: .75rem;
   color: var(--muted);
+  font-size: .875rem;
 }
-.example-note {
-  margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--wash);
-  border-radius: .125rem;
-}
-.note-title {
-  margin-bottom: .375rem;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  font-weight: 600;
-  line-height: 1.2;
-}
-.note-subject { margin-bottom: .75rem; font-size: .875rem; color: var(--muted); }
-.note-subject strong { margin-inline-start: .25rem; color: var(--ink); }
-.example-note ul { margin: 0; padding-inline-start: 1.125rem; font-size: .93rem; }
-.example-note li + li { margin-top: .375rem; }
 
 .section { padding-block: clamp(2.75rem, 5vw, 4.5rem); }
 .editorial-split {
