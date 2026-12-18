@@ -4,11 +4,11 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Self-host the public ClassSync Cloudflare Worker + D1 relay and choose an account registration policy.">
   <title>Self-host relay — ClassSync</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/styles.css">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171b1a">
+  <link rel="stylesheet" href="../../assets/fieldnotes.css">
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3e9">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161a23">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
   <nav class="docs-nav" aria-label="Documentation"><a href="../">Overview</a><a href="../setup/">First-run setup</a><a aria-current="page" href="./">Self-host relay</a><a href="https://github.com/hugo2006alm/classsync/tree/main/apps/relay" target="_blank" rel="noreferrer">Relay source ↗</a></nav>
   <article class="docs-content">
     <div class="eyebrow">Cloudflare Worker + D1</div>
+    <p class="folio-label">03 / Operator’s manual</p>
     <h1>Run your own ClassSync relay.</h1>
     <p class="lede">The relay is deliberately small. It receives signed Fireflies webhook metadata, coordinates private accounts and devices, and stores encrypted account-sync payloads — not lecture transcripts or summaries.</p>
     <div class="callout"><strong>The source is public.</strong> The Flutter client, Worker, migrations and technical documentation live in the public <a href="https://github.com/hugo2006alm/classsync" target="_blank" rel="noreferrer">ClassSync repository ↗</a>.</div>

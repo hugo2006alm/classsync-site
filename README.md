@@ -76,4 +76,16 @@ The repository also keeps `.github/workflows/pages.yml`. It runs on pushes to `m
 
 ## Screenshots
 
-The homepage shows a real Android capture of a demo lecture and its local summary. See `assets/screenshots/README.md` for the captures needed and the redaction requirements.
+The homepage pairs an original vector signal print with workspace screenshots rendered from synthetic ClassSync fixtures. Product fonts are hosted locally with their OFL notices. The field guide and download links work without JavaScript. See `assets/screenshots/README.md` for capture provenance.
+
+## Verify the field guide
+
+Run `python tool/check_site.py` and `node --check assets/site.js`. For the browser-level checks, serve the repository on loopback with `python -m http.server 41837 --bind 127.0.0.1`, then use a dedicated headless Playwright CLI session:
+
+```sh
+playwright-cli -s=classsync-site open http://127.0.0.1:41837/
+playwright-cli -s=classsync-site run-code --filename=tool/verify-fieldnotes.cjs
+playwright-cli -s=classsync-site close
+```
+
+This visits all six published HTML pages at 320, 390 and 1440 pixels; checks page overflow and local image decoding; operates the native details gallery from the keyboard; and follows the exact iOS install deep link. Screenshots in the public guide are synthetic fixtures rendered by the Flutter app, never real student data. Publish the site only after its advertised app version and platform downloads exist.
