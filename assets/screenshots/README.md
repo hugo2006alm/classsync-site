@@ -2,9 +2,11 @@
 
 ## Homepage
 
-The homepage uses `classsync-lecture-android.png`, captured in an Android emulator with demo data from the lecture redesign in ClassSync commit `a227d52`. It shows a completed lecture and its local study summary.
+The Fieldnotes guide uses `daybook.webp`, `classes.webp` and `library.webp`, generated from the ClassSync workspace capture harness (`apps/client/tool/app_redesign_capture_test.dart`) at the iPhone layout. Every name, lecture and record in these captures comes from the test fixture, not a student account. The older `classsync-lecture-android.png` is an Android emulator capture from app commit `a227d52`.
 
-A future capture can show the same lecture in a demo Notion workspace alongside the ClassSync detail, with a working publication link and no personal data.
+Source: [ClassSync app revision 8a21959](https://github.com/hugo2006alm/classsync/commit/8a21959c8d48bf08ed6710817f1cd996184d1ba2), [CI capture run 50330718441](https://github.com/hugo2006alm/classsync/actions/runs/50330718441), iPhone fixtures at 390 × 844. The overview's sample clock is relative to each run.
+
+To regenerate on the matching app release, set `CLASSSYNC_APP_CAPTURES` to an output directory, run `flutter test tool/app_redesign_capture_test.dart` from `apps/client`, and convert `iphone-overview.png`, `iphone-classes.png` and `iphone-library.png` to WebP. Never use a signed-in student account for public screenshots.
 
 ## Setup guide
 
